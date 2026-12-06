@@ -1,24 +1,33 @@
+# Increase OpenWrt Disk Space
 
-# Increase-openwrt-disk-space
-[![visitor badge](https://img.shields.io/badge/Chat%20on-Telegram-blue.svg)](https://t.me/AmirHosseinTSL)
+Convert the original USB extroot setup script to an installable APK package for OpenWrt 25.12+.
 
-# Increase openwrt Disk Space With USB Drive
+## APK package
 
-Hi Again 👋, I made a script to Increase Your Openwrt Router Disk Space With USB Drive
+The package installs the `exroot` command and declares the required USB, ext4, block-mount, and partitioning packages as dependencies.
 
-How to install ? 
+Installing the APK does **not** repartition the USB drive. Run the command manually only when you intend to configure extroot:
 
-https://www.youtube.com/watch?v=Pr0wEJqv980&ab_channel=AmirHosseinChoghaei
-
-📍Step 1 : Plug in USB Drive to the router
-
-📍Step 2 : ssh remote openwrt and run this command
-
-```
-rm -f exroot.sh && wget https://raw.githubusercontent.com/amirhosseinchoghaei/Increase-openwrt-disk-space/main/exroot.sh && chmod 777 exroot.sh && sh exroot.sh
+```sh
+exroot
 ```
 
+**Warning:** Running `exroot` repartitions `/dev/sda` with GPT and formats `/dev/sda1` as ext4. All existing data and partitions on that USB drive will be destroyed. Disconnect other USB storage devices first and make sure `/dev/sda` is the intended drive.
 
-- Done ! After Reboot Login to openwrt And Check Status Page Storage | Disk Space ✅
+## Install
 
-- IF You have problem please Try another USB Drive And Run Command again .
+Download the APK for OpenWrt 25.12 from the [latest GitHub Release](https://github.com/mfranjbar/Increase-openwrt-disk-space/releases/latest), then install it:
+
+```sh
+apk add --allow-untrusted ./exroot-1.0.0-r1.apk
+```
+
+The package is architecture-independent; its runtime dependencies are resolved by the router's configured OpenWrt repositories.
+
+## Build
+
+GitHub Actions builds the APK using the OpenWrt 25.12.6 SDK for `ath79/generic` and publishes it as a GitHub Release when changes are pushed to `main`.
+
+## Original project
+
+The extroot procedure is based on the original work by [AmirHossein Choghaei](https://github.com/amirhosseinchoghaei/Increase-openwrt-disk-space).
