@@ -4,6 +4,8 @@ Convert the original USB extroot setup script to an installable APK package for 
 
 ## APK package
 
+Current package version: `1.0.0-r1`.
+
 The package installs the `exroot` command and declares the required USB, ext4, block-mount, and partitioning packages as dependencies.
 
 Installing the APK does **not** repartition the USB drive. Run the command manually only when you intend to configure extroot:
